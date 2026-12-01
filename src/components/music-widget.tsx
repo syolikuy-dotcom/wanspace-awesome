@@ -89,7 +89,7 @@ function TrackThumb({ src, alt, className = "size-11 rounded-xl" }: { src?: stri
   if (!src || broken) {
     return (
       <div className={`grid shrink-0 place-items-center border border-line bg-soft text-muted ${className}`}>
-        <Music2 size={18} />
+        <Music2 size={21} strokeWidth={2.25} />
       </div>
     );
   }
@@ -685,7 +685,7 @@ export function MusicWidget() {
             <header className="flex shrink-0 items-center justify-between gap-2 border-b border-line px-4 py-3">
               <div className="flex min-w-0 items-center gap-2.5">
                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand text-brand-fg">
-                  <Disc3 size={16} className={isPlaying ? "animate-spin" : ""} style={{ animationDuration: "5s" }} />
+                  <Disc3 size={19} strokeWidth={2.25} className={isPlaying ? "animate-spin" : ""} style={{ animationDuration: "5s" }} />
                 </span>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold leading-tight">Wanspace Music</p>
@@ -947,7 +947,7 @@ export function MusicWidget() {
                 {!currentTrack ? (
                   <div className="flex flex-1 flex-col items-center justify-center gap-3 px-4 text-center">
                     <span className="grid size-14 place-items-center rounded-2xl border border-line bg-soft text-muted">
-                      <Music2 size={24} />
+                      <Music2 size={28} strokeWidth={2.3} />
                     </span>
                     <p className="text-sm font-semibold">No track playing</p>
                     <p className="max-w-[16rem] text-xs leading-relaxed text-muted">
@@ -1286,7 +1286,7 @@ export function MusicWidget() {
           transition={{ delay: 1.8, type: "spring", stiffness: 300, damping: 20 }}
           className="fixed bottom-5 right-4 z-[70] grid size-14 place-items-center rounded-full bg-brand text-brand-fg shadow-float sm:right-6"
         >
-          {open ? <X size={22} /> : <Music2 size={22} />}
+          {open ? <X size={24} strokeWidth={2.35} /> : <Music2 size={27} strokeWidth={2.4} />}
         </motion.button>
       )}
     </>
