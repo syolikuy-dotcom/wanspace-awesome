@@ -111,13 +111,9 @@ function ProjectModal({ project, position, canNavigate, onClose, onStep }: Modal
               <p className="mt-3 text-sm leading-relaxed text-muted">{project.details}</p>
 
               <p className="label mt-6">Tech stack</p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {project.stack.map((s) => (
-                  <li key={s} className="rounded-md bg-soft px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-muted">
-                    {s}
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-2.5 text-xs font-medium leading-relaxed text-muted">
+                {project.stack.join(" · ")}
+              </p>
 
               {(project.live || project.repo) && (
                 <div className="mt-8 flex flex-wrap gap-3">
@@ -222,7 +218,7 @@ export function Projects() {
                 role="tab"
                 aria-selected={on}
                 onClick={() => setFilter(f.id)}
-                className={`relative rounded-full px-5 py-2 text-xs font-semibold transition-colors ${on ? "text-brand-fg" : "text-muted hover:text-foreground"}`}
+                className={`relative whitespace-nowrap shrink-0 rounded-full px-5 py-2 text-xs font-semibold transition-colors ${on ? "text-brand-fg" : "text-muted hover:text-foreground"}`}
               >
                 {on && (
                   <motion.span
@@ -238,7 +234,7 @@ export function Projects() {
         </div>
       </LayoutGroup>
 
-      <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout" initial={false}>
           {visible.map((p) => (
             <motion.li

@@ -1,7 +1,7 @@
 import { BackToTop } from "@/components/back-to-top";
-import { ChatWidget } from "@/components/chat-widget";
 import { CommandPalette } from "@/components/command-palette";
 import { Cursor } from "@/components/cursor";
+import { MusicWidget } from "@/components/music-widget";
 import { Navbar } from "@/components/navbar";
 import { Preloader } from "@/components/preloader";
 import { ScrollProgress } from "@/components/scroll-progress";
@@ -44,7 +44,7 @@ export default function Page() {
 
       <Footer />
       <BackToTop />
-      <ChatWidget />
+      <MusicWidget />
       <CommandPalette />
     </>
   );

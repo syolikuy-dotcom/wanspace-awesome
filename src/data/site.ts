@@ -1,7 +1,7 @@
 /**
  * SATU-SATUNYA file yang perlu kamu edit untuk mengganti isi website.
- * Semua section (Hero, About, Experience, Skills, Projects, Contact)
- * dan AI Assistant membaca data dari sini.
+ * Semua section (Hero, About, Services, Experience, Skills, Projects, Contact)
+ * membaca data dari sini.
  */
 
 const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -35,14 +35,14 @@ export type Project = {
   details: string;
   stack: string[];
   category: "web" | "api" | "bot";
-  thumb: "panel" | "api" | "bot";
+  thumb: "panel" | "api" | "bot" | "music" | "store" | "repo";
   /** Isi kalau ada screenshot di /public, contoh: "/projects/panel.png" */
   image?: string;
   live?: string;
   repo?: string;
 };
 
-/** Tahun mulai ngoding, dipakai untuk menghitung "years" otomatis. Ubah kalau kamu mulai lebih awal. */
+/** Tahun mulai ngoding, dipakai untuk menghitung "years" otomatis. */
 const START_YEAR = 2021;
 const BIRTH_DATE = new Date("2009-08-21");
 
@@ -61,175 +61,214 @@ export const site = {
   name: "Ikhwan Romadon",
   nickname: "Ikhwan",
   firstName: "Ikhwan",
-  tagline: "Fullstack Web Developer",
+  tagline: "Fullstack Web & Systems Developer",
   description:
-    "Portofolio Ikhwan Romadon — pelajar SMAN 7 Kabupaten Tangerang dan Fullstack Web Developer yang membangun aplikasi web, REST API, dan bot dengan Next.js, Node.js, dan MySQL.",
-  roles: ["Fullstack Web Developer", "Next.js & Node.js Builder", "WhatsApp Bot Developer"],
+    "Portofolio Ikhwan Romadon — pelajar SMAN 7 Kabupaten Tangerang dan Fullstack Developer yang membangun panel server, aplikasi web, platform REST API, aplikasi musik Flutter, dan bot real-time dengan Next.js, TypeScript, Node.js, Python, dan MySQL.",
+  roles: ["Fullstack Web Developer", "Systems & Panel Engineer", "API & Music App Builder"],
   intro:
-    "Halo! Saya suka ngoding dan bereksperimen dengan ide-ide baru. Bagi saya, setiap baris kode adalah cara untuk menghadirkan sesuatu yang bermanfaat dan inovatif di dunia digital.",
+    "Halo! Saya suka ngoding dan membangun sistem end-to-end dari nol. Mulai dari panel manajemen server Node.js/Python, platform REST API, toko digital, hingga aplikasi musik dan kontrol bot real-time.",
   avatar: "/avatar.jpg",
   /** Upload CV kamu ke /public/cv.pdf (nama file harus sama) dan tombol Download CV langsung berfungsi. */
   cv: "/cv.pdf",
   email,
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/wtf.w4n_/", icon: "instagram" },
-    { label: "GitHub", href: "https://github.com/", icon: "github" },
+    { label: "GitHub", href: "https://github.com/syolikuy-dotcom", icon: "github" },
     { label: "WhatsApp", href: "https://wa.me/6283138010670", icon: "whatsapp" },
   ] satisfies Social[],
   highlights: [
     { label: `Coding since ${START_YEAR}`, icon: "clock" },
-    { label: "JavaScript Main Language", icon: "code" },
-    { label: "Fullstack Developer", icon: "monitor" },
+    { label: "TypeScript & Node.js", icon: "code" },
+    { label: "Fullstack & Systems", icon: "monitor" },
   ] satisfies Highlight[],
   stats: { years: Math.max(1, new Date().getFullYear() - START_YEAR), age: ageFrom(BIRTH_DATE) },
-  chatSuggestions: ["Kamu siapa?", "Apa saja skill-nya?", "Ada proyek apa saja?", "Bagaimana cara menghubungi?"],
+  musicPresets: ["Hindia", "Tulus", "NIKI", "Lofi Beats", "Reality Club", "Bernadya"],
   services: [
     {
-      title: "Web Applications",
-      description: "Toko digital, dashboard admin/user, dan website full-stack yang cepat, responsif, dan mudah dirawat.",
+      title: "Fullstack Web & Panels",
+      description:
+        "Panel manajemen server, toko produk digital, dan aplikasi web Next.js + TypeScript dengan keamanan berlapis dan UX responsif.",
       icon: "layout",
-      points: ["Next.js & React", "Dashboard admin / user", "Pembayaran QRIS"],
+      points: ["Next.js & React 19", "Server Panels & Auth", "QRIS & Dashboard"],
     },
     {
-      title: "REST API & Backend",
-      description: "API yang rapi dengan autentikasi, database, rate limiting, dan struktur endpoint yang jelas serta mudah digunakan.",
+      title: "REST APIs & Infrastructure",
+      description:
+        "Arsitektur backend serverless dan VPS dengan streaming SSE, anti-SSRF, rate limiting bertingkat, serta integrasi InnerTube & GitHub API.",
       icon: "server",
-      points: ["Node.js & Express", "MySQL & Supabase", "Auth & keamanan"],
+      points: ["Node.js & Python", "MySQL & SSE Streams", "API Security"],
     },
     {
-      title: "WhatsApp & Game Bots",
-      description: "Bot dengan sistem plugin, integrasi API, dan kontrol real-time melalui browser untuk mengotomatisasi layanan.",
+      title: "Music Apps & Realtime Bots",
+      description:
+        "Platform streaming musik lintas platform (Flutter + Express), kontrol bot Minecraft via Socket.IO, dan otomatisasi layanan.",
       icon: "bot",
-      points: ["WhatsApp bot", "Socket.IO realtime", "Integrasi API"],
+      points: ["Flutter & InnerTube", "Socket.IO & Mineflayer", "Realtime Control"],
     },
   ] satisfies Service[],
   about: {
-    who: "Saya web developer yang percaya bahwa hal sederhana sering kali paling efektif. Fokus saya adalah membangun antarmuka yang bersih, cepat diakses, dan benar-benar berfungsi sesuai kebutuhan pengguna.",
+    who: "Saya developer yang percaya bahwa arsitektur bersih dan kesederhanaan adalah kunci produk yang tangguh. Fokus saya adalah membangun sistem full-stack yang cepat, aman, dan nyaman digunakan sehari-hari.",
     approach:
-      "Di setiap proyek, saya menempatkan clean code, desain responsif, dan UX yang intuitif sebagai prioritas — bukan sekadar pelengkap, tapi fondasi dari setiap keputusan teknis yang saya ambil.",
+      "Di setiap proyek — mulai dari supervisor multi-runtime Node.js/Python hingga streaming musik dan API serverless — saya mengutamakan clean code, validasi keamanan, serta antarmuka yang rapi di desktop maupun mobile.",
     details: [
       { label: "Name", value: "Ikhwan Romadon" },
       { label: "Place of Birth", value: "Tangerang, 21 Agustus 2009" },
       { label: "Location", value: "Kabupaten Tangerang, Banten, Indonesia" },
       { label: "Education", value: "SMAN 7 Kabupaten Tangerang" },
       { label: "Email", value: email },
-      { label: "Focus", value: "Fullstack Web, REST API & Bots" },
+      { label: "Focus", value: "Fullstack Web, Panels, APIs & Music Apps" },
     ],
   },
   experience: [
     {
       period: "2026",
-      title: "Fullstack Web Developer",
-      company: "Nivo Premium",
+      title: "Systems & Fullstack Developer",
+      company: "cmnty panel",
       description:
-        "Membangun toko produk digital full-stack dengan katalog, deposit saldo QRIS, checkout, riwayat pesanan, dan panel admin. Menerapkan keamanan berlapis (hash Argon2, login Google, 2FA TOTP, Cloudflare Turnstile), audit log, rate limiting, dan worker latar belakang.",
-      tags: ["Next.js", "TypeScript", "MySQL", "Tailwind CSS"],
+        "Membangun panel manajemen server ringan untuk aplikasi Node.js dan Python (VPS, Docker, container) dengan konsol streaming SSE real-time, editor CodeMirror 6, grafik telemetri Recharts, file manager + ZIP, dan kontrol akses RBAC.",
+      tags: ["Next.js 15", "TypeScript", "Node.js", "Python", "CodeMirror 6", "Recharts"],
+    },
+    {
+      period: "2026",
+      title: "Music Platform & Mobile Developer",
+      company: "Archys Music (Lunarellys)",
+      description:
+        "Mengembangkan platform streaming musik lintas perangkat dengan backend Node.js ESM + Express berbasis YouTube Music InnerTube, proxy audio range-aware, sinkronisasi Google OAuth, serta klien Flutter untuk Android & Desktop.",
+      tags: ["Flutter", "Dart", "Node.js", "Express.js", "InnerTube", "Kotlin"],
     },
     {
       period: "2026",
       title: "Fullstack Web Developer",
-      company: "SnowyStore",
+      company: "Nivo Premium",
       description:
-        "Membangun toko server panel Pterodactyl, aplikasi premium, dan nomor virtual (OTP) dengan pembayaran QRIS otomatis. Mengerjakan dashboard member dan admin, klaim garansi, status sistem real-time, worker rekonsiliasi pembayaran, serta cadangan terenkripsi.",
-      tags: ["Next.js", "Express.js", "MySQL", "Payment Gateway"],
+        "Membangun toko produk digital full-stack dalam satu server dengan katalog, deposit saldo QRIS, checkout instan, panel admin, hash Argon2, 2FA TOTP, Google OAuth, Cloudflare Turnstile, audit log, dan worker latar belakang.",
+      tags: ["Next.js 15", "TypeScript", "MySQL", "Argon2", "React Query"],
     },
     {
       period: "2025 - 2026",
-      title: "Bot Developer",
-      company: "WhatsApp & Minecraft Bots",
+      title: "API & Developer Tooling Builder",
+      company: "Wanspace API & RepoHub",
       description:
-        "Mengkustomisasi dan menstabilkan bot WhatsApp ELYRA berbasis plugin, dan membangun SnowyChat, klien web untuk mengontrol bot Minecraft secara real-time lewat Socket.IO dan Mineflayer.",
-      tags: ["Node.js", "Zapo-JS", "Socket.IO", "Mineflayer", "SQLite"],
+        "Merancang Wanspace API (94 endpoint REST gratis di 10 kategori, terminal playground, monitor status SSE, anti-SSRF) dan RepoHub 2.2 (pengelola repository GitHub & Vercel di browser dengan enkripsi AES-256-GCM dan upload ZIP atomik).",
+      tags: ["Next.js", "TypeScript", "GitHub API", "SSE", "JSZip", "Tailwind CSS"],
     },
     {
       period: "2025",
-      title: "Backend & Web Developer",
-      company: "Personal Projects",
+      title: "Realtime & Bot Developer",
+      company: "SnowyChat v2",
       description:
-        "Membangun Kyoto API (30+ endpoint di 6 kategori), RepoHub (dashboard pengelola repository GitHub dari browser), dan Archie (ruang arsip pribadi) sebagai bahan belajar sekaligus portofolio.",
-      tags: ["Node.js", "REST API", "GitHub API", "Astro", "Supabase"],
+        "Membangun SnowyChat v2, panel kontrol web full-stack untuk bot AFK Minecraft menggunakan Next.js 16, Socket.IO, Mineflayer, minecraft-protocol, dan SQL.js dalam satu proses server terpadu.",
+      tags: ["Next.js 16", "React 19", "Socket.IO", "Mineflayer", "SQL.js"],
     },
   ] satisfies Job[],
   skills: [
     {
-      title: "Frontend Languages & Frameworks",
-      description: "Tools yang saya gunakan untuk membangun antarmuka yang rapi, responsif, dan interaktif.",
+      title: "Frontend & Cross-Platform",
+      description: "Stack utama untuk membangun antarmuka web modern, interaktif, dan aplikasi lintas perangkat.",
       items: [
-        { name: "React", glyph: "react" },
         { name: "Next.js", glyph: "next" },
-        { name: "Tailwind CSS", glyph: "tailwind" },
+        { name: "React", glyph: "react" },
         { name: "TypeScript", glyph: "typescript" },
+        { name: "Tailwind CSS", glyph: "tailwind" },
       ],
     },
     {
-      title: "Backend Core",
-      description: "Fondasi API dan layanan yang saya bangun untuk aplikasi web dan bot.",
+      title: "Backend & Infrastructure",
+      description: "Fondasi server, manajemen proses, database relasional, dan API keamanan tinggi.",
       items: [
         { name: "Node.js", glyph: "node" },
         { name: "Express.js", glyph: "express" },
         { name: "MySQL", glyph: "mysql" },
-        { name: "Supabase", glyph: "supabase" },
+        { name: "Python", glyph: "python" },
       ],
     },
     {
-      title: "Bots, Realtime & Tools",
-      description: "Otomatisasi, komunikasi real-time, dan alat kerja sehari-hari.",
+      title: "Mobile, Realtime & Tools",
+      description: "Pengembangan aplikasi musik, komunikasi real-time, protokol streaming, dan version control.",
       items: [
-        { name: "WhatsApp Bot", glyph: "bot" },
+        { name: "Flutter & Dart", glyph: "flutter" },
         { name: "Socket.IO", glyph: "realtime" },
-        { name: "REST API", glyph: "api" },
+        { name: "REST & InnerTube", glyph: "api" },
         { name: "Git & GitHub", glyph: "git" },
       ],
     },
   ] satisfies SkillGroup[],
   projects: [
     {
+      slug: "cmnty-panel",
+      title: "cmnty panel",
+      summary:
+        "Panel manajemen server self-hosted untuk aplikasi Node.js & Python dengan konsol streaming SSE, telemetri Recharts, dan file editor.",
+      details:
+        "Dibangun dengan Next.js 15, React 19, TypeScript 5.9, dan Tailwind v4. Mendukung supervisi proses multi-runtime (Node.js & Python), streaming log real-time ANSI via SSE, editor kode CodeMirror 6 (100+ bahasa), telemetri CPU/RAM/disk langsung, arsip ZIP aman, dan kontrol akses berbasis peran (RBAC).",
+      stack: ["Next.js 15", "TypeScript", "Tailwind v4", "Node.js", "Python", "CodeMirror 6"],
+      category: "web",
+      thumb: "panel",
+      live: "https://cmnty.eu.cc",
+      repo: "https://github.com/syolikuy-dotcom/panel",
+    },
+    {
+      slug: "archys-music",
+      title: "Archys Music",
+      summary:
+        "Platform streaming musik full-stack (Lunarellys) dengan backend YouTube Music InnerTube, proxy audio range-aware, dan klien Flutter.",
+      details:
+        "Menggabungkan backend Node.js ESM + Express berkecepatan tinggi dengan aplikasi Flutter (Dart, Kotlin, GLSL) untuk Android & Desktop. Dilengkapi endpoint home, explore, charts, search, lyrics, radio queue, proxy stream range-aware, docs API interaktif, serta sinkronisasi library via Google OAuth 2.0.",
+      stack: ["Flutter", "Dart", "Node.js", "Express.js", "InnerTube", "Kotlin"],
+      category: "api",
+      thumb: "music",
+      repo: "https://github.com/syolikuy-dotcom/Archys-Music",
+    },
+    {
       slug: "nivo-premium",
       title: "Nivo Premium",
       summary:
-        "Toko produk digital full-stack dengan katalog, deposit saldo QRIS, checkout otomatis, riwayat pesanan, dan panel admin lengkap.",
+        "Toko produk digital full-stack satu server dengan katalog, deposit saldo QRIS, checkout instan, panel admin, dan keamanan berlapis.",
       details:
-        "Dibangun dengan Next.js dan TypeScript dalam satu server, MySQL, serta React Query. Keamanan berlapis: hash Argon2, login Google, 2FA TOTP, Cloudflare Turnstile, audit log, dan rate limiting. Integrasi penyedia produk memakai health tracker dan retry dengan backoff agar tetap stabil saat penyedia bermasalah.",
-      stack: ["Next.js", "TypeScript", "MySQL", "Tailwind CSS", "React Query"],
+        "Dibangun dengan Next.js 15, TypeScript, MySQL (mysql2), dan React Query. Keamanan mencakup hash Argon2, Google OAuth, 2FA TOTP, Cloudflare Turnstile, audit log, dan rate limiting. Terintegrasi gateway pembayaran QRIS otomatis dan worker latar belakang.",
+      stack: ["Next.js 15", "TypeScript", "MySQL", "Argon2", "React Query"],
       category: "web",
-      thumb: "panel",
+      thumb: "store",
+      live: "https://premku.nivotech.biz.id",
+      repo: "https://github.com/syolikuy-dotcom/Nivo-Premium",
     },
     {
-      slug: "snowystore",
-      title: "SnowyStore",
+      slug: "wanspace-api",
+      title: "Wanspace API",
       summary:
-        "Toko server panel Pterodactyl, aplikasi premium, dan nomor virtual (OTP) dengan pembayaran QRIS otomatis serta dashboard member dan admin.",
+        "Platform REST API gratis tanpa API key dengan 94 endpoint di 10 kategori, terminal playground interaktif, dan monitor status SSE.",
       details:
-        "Alur penuh otomatis: pelanggan bayar QRIS, pembayaran terdeteksi lewat webhook, polling, dan worker, pesanan diproses ke penyedia, lalu akun atau server dikirim. Dilengkapi klaim garansi 30 hari, status sistem real-time, notifikasi, cadangan terenkripsi otomatis, circuit breaker, dan tes otomatis.",
-      stack: ["Next.js", "Express.js", "MySQL", "JWT", "Zod"],
-      category: "web",
-      thumb: "panel",
-    },
-    {
-      slug: "kyoto-api",
-      title: "Kyoto API",
-      summary:
-        "Platform REST API performa tinggi dengan 30+ endpoint di 6 kategori: AI, downloader media, tools, storage, image manipulation, hingga data manga dan anime.",
-      details:
-        "Respons rata-rata di bawah 100 ms dengan struktur endpoint yang dikelompokkan per kategori sehingga tetap rapi saat jumlah fiturnya bertambah. Di-deploy di Vercel.",
-      stack: ["Node.js", "REST API", "Vercel"],
+        "Berjalan serverless di Next.js 14 + TypeScript. Menyediakan playground ala terminal (/playground) dengan autocomplete dan riwayat perintah, dokumentasi interaktif (/docs), pemantauan health check SSE real-time, serta proteksi anti-SSRF, sanitasi error, dan rate limiting bertingkat.",
+      stack: ["Next.js 14", "TypeScript", "REST API", "SSE", "Tailwind CSS"],
       category: "api",
       thumb: "api",
-      live: "https://kyoto-rest-api.vercel.app/",
-      repo: "https://github.com/",
+      live: "https://api-wanspace-awesome.vercel.app",
+      repo: "https://github.com/syolikuy-dotcom/api-wanspace-awesome",
     },
     {
       slug: "repohub",
-      title: "RepoHub",
+      title: "RepoHub 2.2",
       summary:
-        "Dashboard client-side untuk mengontrol GitHub tanpa terminal: upload folder atau ZIP, jelajahi file repo, kelola issue, dan push langsung dari browser.",
+        "Dashboard GitHub & kontrol deployment Vercel di browser: upload folder/ZIP satu commit atomik, code viewer, issues, PR, dan Actions.",
       details:
-        "Berjalan sepenuhnya di sisi klien dan terhubung ke GitHub API, jadi tidak perlu menginstal Git untuk melakukan operasi dasar pada repository.",
-      stack: ["JavaScript", "GitHub API", "Dashboard"],
+        "Aplikasi Next.js 15 (App Router) tanpa database dengan sesi token terenkripsi AES-256-GCM dalam httpOnly cookie. Dilengkapi syntax highlighting (highlight.js), Markdown ter-sanitasi (rehype-sanitize), upload folder/ZIP via JSZip dengan deteksi SHA git, serta manajemen repo dan Vercel.",
+      stack: ["Next.js 15", "React 19", "GitHub API", "JSZip", "Highlight.js"],
       category: "web",
-      thumb: "panel",
+      thumb: "repo",
       live: "https://repo-hub-psi.vercel.app/",
-      repo: "https://github.com/",
+      repo: "https://github.com/syolikuy-dotcom/RepoHubs",
+    },
+    {
+      slug: "snowychat",
+      title: "SnowyChat v2",
+      summary:
+        "Panel kendali bot AFK Minecraft full-stack satu proses berbasis Next.js 16, Socket.IO real-time, Mineflayer, dan SQL.js.",
+      details:
+        "Menggabungkan HTTP server Next.js, Socket.IO, dan BotManager Mineflayer dalam satu proses Node.js. Mendukung manajemen multi-sesi bot, penyimpanan sesi SQL.js, kontrol chat dan pergerakan real-time, serta validasi konfigurasi otomatis.",
+      stack: ["Next.js 16", "Socket.IO", "Mineflayer", "SQL.js", "Tailwind v4"],
+      category: "bot",
+      thumb: "bot",
+      repo: "https://github.com/syolikuy-dotcom/SnowyChat",
     },
   ] satisfies Project[],
 };

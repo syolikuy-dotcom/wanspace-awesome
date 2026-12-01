@@ -12,7 +12,7 @@ import {
   FolderGit2,
   Home,
   Mail,
-  MessageSquare,
+  Music2,
   Search,
   SunMoon,
   User,
@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { site } from "@/data/site";
-import { emit, OPEN_CHAT, OPEN_PALETTE } from "@/lib/events";
+import { emit, OPEN_MUSIC, OPEN_PALETTE } from "@/lib/events";
 import { lockScroll, scrollToId } from "@/lib/lenis";
 import { useToast } from "@/components/toast";
 
@@ -59,7 +59,7 @@ export function CommandPalette() {
         icon: SunMoon,
         run: () => setTheme(resolvedTheme === "dark" ? "light" : "dark"),
       },
-      { id: "chat", label: "Buka AI Assistant", group: "Actions", icon: MessageSquare, run: () => emit(OPEN_CHAT) },
+      { id: "music", label: "Buka Music Player", group: "Actions", icon: Music2, run: () => emit(OPEN_MUSIC) },
       {
         id: "copy-email",
         label: "Salin email",

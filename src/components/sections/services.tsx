@@ -24,13 +24,9 @@ export function Services() {
                     </span>
                     <h3 className="mt-6 text-lg font-semibold">{s.title}</h3>
                     <p className="mt-3 flex-1 text-[13px] leading-relaxed text-muted">{s.description}</p>
-                    <ul className="mt-6 flex flex-wrap gap-2">
-                      {s.points.map((p) => (
-                        <li key={p} className="rounded-md bg-soft px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-muted">
-                          {p}
-                        </li>
-                      ))}
-                    </ul>
+                    <p className="mt-6 border-t border-line pt-4 text-[11px] font-medium text-muted">
+                      {s.points.join(" · ")}
+                    </p>
                   </article>
                 </Spotlight>
               </Reveal>

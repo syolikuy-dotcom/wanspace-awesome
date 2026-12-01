@@ -50,7 +50,7 @@ export function About() {
           </div>
 
           <Reveal className="mt-12" delay={0.05}>
-            <h3 className="border-l-4 border-foreground pl-4 text-lg font-semibold">Personal Details</h3>
+            <h3 className="border-b border-line pb-3 text-lg font-semibold">Personal Details</h3>
             <dl className="mt-7 grid gap-x-8 gap-y-6 sm:grid-cols-2">
               {details.map((d) => (
                 <div key={d.label} className="min-w-0">

@@ -42,16 +42,9 @@ export function Experience() {
                   <h3 className="mt-2 text-lg font-semibold leading-snug">{job.title}</h3>
                   <p className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-muted">{job.company}</p>
                   <p className="mt-4 text-[13px] leading-relaxed text-muted">{job.description}</p>
-                  <ul className={`mt-5 flex flex-wrap gap-2 ${left ? "md:justify-end" : ""}`}>
-                    {job.tags.map((t) => (
-                      <li
-                        key={t}
-                        className="rounded-md bg-soft px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-muted"
-                      >
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="mt-5 text-[11px] font-medium tracking-wide text-muted">
+                    {job.tags.join(" · ")}
+                  </p>
                 </motion.article>
               </li>
             );
